@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：大正時代の社会と文化</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 48%, #0284c7 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-indigo-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-landmark"></i> 高校日本史探究 プリントNo.58 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>大正時代の社会と文化マスタークイズ</span>
+        </h1>
+        <p class="text-sky-100 text-xs md:text-sm mt-1">大正デモクラシー（民本主義・天皇機関説）・社会運動・市民文化とモボモガ・学問・美術・近代文学まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-indigo-800 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-scale-balanced"></i><i class="fa-solid fa-palette"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">大正時代の社会と文化 全25問マスタークイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                プリントNo.58（全3ページ）の全範囲（吉野作造の民本主義と美濃部達吉の天皇機関説〔史料読解〕・横山源之助『日本之下層社会』と製糸工女の実態・労働／農民／部落解放／婦人／社会主義運動と黎明会・関東大震災後の建築とモボモガ・小林一三・学問と自然科学／人文／社会科学・美術作品と近代文学シリーズ）を徹底網羅した4択小テストです！
+            </p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-4 mb-6 text-left border border-indigo-200">
+                <h3 class="font-bold text-indigo-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-indigo-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 試験後に復習できる「プリント58要点まとめ」カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-indigo-800 to-sky-600 hover:from-indigo-700 hover:to-sky-500 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-sky-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-indigo-800 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 25</span>
+                    <span id="combo-badge" class="hidden bg-rose-600 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-indigo-800 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-indigo-800 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-indigo-700 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-indigo-800 tracking-wider uppercase">大正時代の社会と文化 (No.58)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-indigo-100 text-indigo-700 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-indigo-800 mb-4">ランク判定中...</p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-5 mb-5 border border-indigo-200">
+                <div class="text-xs text-indigo-900 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-indigo-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-indigo-900">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-indigo-950">25問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-indigo-800 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント58要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-sky-100/80 text-xs">
+        高校日本史探究 授業プリントNo.58「大正時代の社会と文化」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-indigo-800"></i> 大正時代の社会と文化（プリントNo.58）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">大正デモクラシーの理論・社会運動の結成年代・都市大衆文化と文学流派を整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200">
+                    <span class="font-bold text-indigo-900 block mb-1">⚖️ 1. 大正デモクラシーと社会運動の発展</span>
+                    <ul class="list-disc list-inside space-y-1 text-indigo-950">
+                        <li><b>2大理論</b>：<b>吉野作造の民本主義</b>（主権の所在は問わず、政治の目的と運用を民衆本位とする・普通選挙と政党内閣制を主張）と、<b>美濃部達吉の天皇機関説</b>（統治権は法人たる国家に属し、天皇はその最高機関として行使する・『憲法講話』）。</li>
+                        <li><b>労働運動・工女の実態</b>：<b>友愛会（1912・鈴木文治）</b>→大日本労働総同盟友愛会（1919）→<b>日本労働総同盟（1921）</b>。<b>日本最初のメーデー（1920.5.2）</b>。横山源之助『日本之下層社会』や製糸工女の長時間労働（朝5:15起床〜夜21:00終業など）。</li>
+                        <li><b>各種社会運動（1922年に集中！）</b>：<b>日本農民組合（1922・杉山元治郎・賀川豊彦）</b>、<b>全国水平社（1922・部落解放運動）</b>、<b>日本共産党（1922非合法・堺利彦・山川均）</b>。婦人運動は<b>青鞜社（1911・平塚らいてう）</b>→<b>新婦人協会（1920・平塚らいてう・市川房枝→治安警察法第5条改正）</b>→<b>赤瀾会（1921・山川菊栄・伊藤野枝）</b>。知識人は<b>黎明会（1918・吉野作造ら）</b>・<b>東大新人会（1918）</b>。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-sky-50 rounded-xl border border-sky-200">
+                    <span class="font-bold text-sky-900 block mb-1">🏙️ 2. 市民文化・大衆文化と学問の発展</span>
+                    <ul class="list-disc list-inside space-y-1 text-sky-950">
+                        <li><b>建築・都市風俗</b>：関東大震災後の鉄筋コンクリート造（<b>丸ビル</b>・<b>同潤会アパート</b>）、<b>ライト（帝国ホテル）</b>、<b>辰野金吾（東京駅）</b>、地下鉄・円タク・モボ／モガ・トンカツ／カレーライス・三越やターミナルデパート（白木屋など）、<b>小林一三</b>（箕面有馬電気軌道・宝塚少女歌劇団）。</li>
+                        <li><b>大衆メディア</b>：無声映画（活動写真）→トーキー、新聞・雑誌（『改造』『東洋経済新報』〔石橋湛山〕『キング』『赤い鳥』〔鈴木三重吉〕）、円本・岩波文庫、<b>ラジオ放送開始（1925・東京/大阪/名古屋）→日本放送協会（1926）</b>。</li>
+                        <li><b>学問</b>：<b>本多光太郎（KS磁石鋼）</b>、<b>野口英世（黄熱病）</b>、<b>西田幾多郎『善の研究』</b>、<b>津田左右吉『神代史の研究』</b>、<b>柳田国男（民俗学）</b>、<b>河上肇『貧乏物語』</b>、<b>北一輝『日本改造法案大綱』</b>。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-900 block mb-1">🎨 3. 美術作品と近代文学シリーズ（明治末〜昭和戦前）</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>美術・演劇・音楽</b>：日本画＝<b>横山大観『生々流転』</b>（日本美術院再興）・<b>安田靫彦『黄瀬川の陣』</b>、洋画＝二科会（<b>安井曽太郎『金蓉』・梅原龍三郎『紫禁城』</b>）・春陽会（<b>岸田劉生『麗子像』</b>）、彫刻＝<b>高村光太郎『手』</b>、演劇＝<b>芸術座（島村抱月・松井須磨子）・築地小劇場（小山内薫・土方与志）</b>、音楽＝<b>山田耕筰（日本交響楽協会1925）</b>。</li>
+                        <li><b>文学流派</b>：<b>耽美派</b>（谷崎潤一郎『痴人の愛』・永井荷風『腕くらべ』）、<b>白樺派</b>（武者小路実篤・有島武郎『或る女』・志賀直哉『暗夜行路』・長与善郎）、<b>新思潮派</b>（芥川龍之介『羅生門』『河童』・菊池寛『父帰る』・山本有三『波』）、<b>新感覚派</b>（横光利一『機械』・川端康成『伊豆の踊子』）、<b>大衆文学</b>（中里介山『大菩薩峠』・直木三十五）、<b>プロレタリア文学</b>（葉山嘉樹・小林多喜二『蟹工船』・徳永直『太陽のない街』）。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound & BGM Engine
+        // ==========================================
+        const sound = {
+            ctx: null,
+            isMuted: false,
+            bgmTimer: null,
+            bgmStep: 0,
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            },
+
+            playTone(freq, type, duration, delay = 0, gainVal = 0.15) {
+                if (this.isMuted) return;
+                this.init();
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+
+                gain.gain.setValueAtTime(gainVal, this.ctx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(this.ctx.currentTime + delay);
+                osc.stop(this.ctx.currentTime + delay + duration);
+            },
+
+            startBGM() {
+                this.stopBGM();
+                if (this.isMuted) return;
+                // 大正ロマン風の軽快なペンタトニック・アルペジオBGM
+                const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 392.00];
+                this.bgmStep = 0;
+                this.bgmTimer = setInterval(() => {
+                    if (this.isMuted) return;
+                    const freq = melody[this.bgmStep % melody.length];
+                    this.playTone(freq, 'sine', 0.28, 0, 0.035);
+                    this.bgmStep++;
+                }, 420);
+            },
+
+            stopBGM() {
+                if (this.bgmTimer) {
+                    clearInterval(this.bgmTimer);
+                    this.bgmTimer = null;
+                }
+            },
+
+            playCorrect() {
+                this.playTone(523.25, 'triangle', 0.14, 0, 0.22);    // C5
+                this.playTone(659.25, 'triangle', 0.14, 0.09, 0.22); // E5
+                this.playTone(783.99, 'triangle', 0.28, 0.18, 0.25); // G5
+            },
+
+            playWrong() {
+                this.playTone(233.08, 'sawtooth', 0.18, 0, 0.16);    // Bb3
+                this.playTone(174.61, 'sawtooth', 0.32, 0.14, 0.16); // F3
+            },
+
+            playFinish() {
+                this.stopBGM();
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((n, i) => {
+                    this.playTone(n, 'triangle', 0.25, i * 0.11, 0.22);
+                });
+            }
+        };
+
+        function toggleSound() {
+            sound.isMuted = !sound.isMuted;
+            const icon = document.getElementById('sound-icon');
+            if (sound.isMuted) {
+                icon.className = 'fa-solid fa-volume-xmark text-red-500';
+                sound.stopBGM();
+            } else {
+                icon.className = 'fa-solid fa-volume-high';
+                sound.init();
+                if (!quizScreen.classList.contains('hidden')) {
+                    sound.startBGM();
+                }
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (25 Questions - Sheet No.58)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 吉野作造の民本主義 (No.58)",
+                question: "大正デモクラシーの指導的理論家として『中央公論』に論文を発表し、「主権の所在は問わず、政治の目的と運用を一般民衆の幸福・意向におくべきだ」と説いて普通選挙と政党内閣制を主張した東京帝国大学教授とその思想は何か？",
+                correctAnswer: "吉野作造（よしのさくぞう） ／ 民本主義（みんぽんしゅぎ）",
+                dummyAnswers: [
+                    "美濃部達吉（みのべたつきち） ／ 天皇機関説（てんのうきかんせつ）",
+                    "穂積八束（ほづみやつか） ／ 天皇主権説（てんのうしゅけんせつ）",
+                    "北一輝（きたいっき） ／ 国家社会主義（こっかしゃかいしゅぎ）"
+                ],
+                explanation: "大日本帝国憲法下の「天皇主権」と正面衝突する「民主主義」という言葉を避けつつ、普通選挙による衆議院の優越と政党内閣制を実現しようとしたのが吉野作造の「民本主義」です！"
+            },
+            {
+                category: "2. 美濃部達吉の天皇機関説（史料読解） (No.58)",
+                question: "プリントNo.58の史料（『国体及政体論』・『憲法講話』）において、美濃部達吉が述べた「天皇機関説」の法理として正しいものはどれか？",
+                correctAnswer: "統治権は法人（団体的人格者）である「国家」に属する権利であり、君主（天皇）は国家の最高機関としてその統治権を行使する。",
+                dummyAnswers: [
+                    "統治権は天皇個人が私有する財産的権利であり、帝国議会や内閣は天皇の私的な使用人にすぎない。",
+                    "日本は共和国であるため、天皇の地位を廃止して大統領を国民の直接選挙で選ぶべきである。",
+                    "国家には法人格は認められず、すべての統治権は内閣総理大臣個人に専属する。"
+                ],
+                explanation: "史料の「七、君主ハ国家ノ最高機関トシテ国家ノ統治権ヲ総攬スルモノニシテ……権利ノ主体タルモノハ君主ニハ非ズシテ国家ナルコト」が天皇機関説の核心であり、政党内閣制の憲法学的根拠となりました！"
+            },
+            {
+                category: "3. 製糸工女の実態と『日本之下層社会』 (No.58)",
+                question: "明治末〜大正期の都市下層民や職工・製糸工女の過酷な労働実態（「聞いて極楽、観て地獄」「朝床を出でて直に業に服し、夜業十二時に及ぶこと稀ならず」）をルポルタージュとして著した人物と書名の組み合わせとして正しいものはどれか？",
+                correctAnswer: "横山源之助（よこやまげんのすけ） ／ 『日本之下層社会（にほんのかそうしゃかい）』",
+                dummyAnswers: [
+                    "河上肇（かわかみはじめ） ／ 『貧乏物語（びんぼうものがたり）』",
+                    "細井和喜蔵（ほそいわきぞう） ／ 『蟹工船（かにこうせん）』",
+                    "柳田国男（やなぎたくにお） ／ 『遠野物語（とおのものがたり）』"
+                ],
+                explanation: "プリントNo.58の史料と時間割図（朝5:15起床・5:40就業〜夜21:00終業の約14時間労働）にある通り、横山源之助は『日本之下層社会』で桐生・足利の織物職工や前橋の製糸工女の過酷な労働環境を告発しました！"
+            },
+            {
+                category: "4. 労働運動の発展と日本最初のメーデー (No.58)",
+                question: "大正期の労働運動の発展に関する記述として、誤っているものはどれか？",
+                correctAnswer: "1912年に堺利彦が結成した友愛会は、当初から暴力革命による資本主義打倒を掲げる急進的な社会主義団体であった。",
+                dummyAnswers: [
+                    "1912年に鈴木文治らが労資協調主義を掲げて「友愛会」を結成し、のちに大日本労働総同盟友愛会（1919）を経て「日本労働総同盟」（1921）へと発展した。",
+                    "1916年には工場法が施行され、第一次世界大戦後の不況期には労働組合数や労働争議件数・参加人員が大きく増加した。",
+                    "1920（大正9）年5月2日には、東京の上野公園で日本最初のメーデーが開催された。"
+                ],
+                explanation: "1912年に鈴木文治らが結成した「友愛会」は、当初は労働者の地位向上と相互扶助をめざす「労資協調」団体でしたが、第一次世界大戦・米騒動を経て戦闘的な労働組合（日本労働総同盟）へと成長しました！"
+            },
+            {
+                category: "5. 農民運動と全国水平社の結成（1922年） (No.58)",
+                question: "1922（大正11）年に結成された農民運動と部落解放運動の全国組織の組み合わせとして正しいものはどれか？",
+                correctAnswer: "農民運動：日本農民組合（杉山元治郎・賀川豊彦ら） ／ 部落解放運動：全国水平社（京都で創立大会）",
+                dummyAnswers: [
+                    "農民運動：大日本農会（前田正名ら） ／ 部落解放運動：立憲政友会（伊藤博文ら）",
+                    "農民運動：赤瀾会（山川菊栄ら） ／ 部落解放運動：黎明会（吉野作造ら）",
+                    "農民運動：借金党・困民党（井上伝蔵ら） ／ 部落解放運動：愛国公党（板垣退助ら）"
+                ],
+                explanation: "1922年（大正11年）は社会運動の画期！杉山元治郎・賀川豊彦らによる「日本農民組合」の結成、および「人の世に熱あれ、人間に光あれ」の水平社宣言を発した「全国水平社」の創立をセットで覚えましょう！"
+            },
+            {
+                category: "6. 婦人運動の展開と治安警察法第5条改正 (No.58)",
+                question: "明治末〜大正期の婦人運動に関する記述として、誤っているものはどれか？",
+                correctAnswer: "1920年に平塚らいてうと市川房枝らが結成した新婦人協会の運動により、女性にも衆議院議員の選挙権・被選挙権が付与された。",
+                dummyAnswers: [
+                    "1911年、平塚らいてうらが青鞜社を結成し、創刊号に「元始、女性は実に太陽であった」と記した雑誌『青鞜』を発刊した。",
+                    "1920年に平塚らいてう・市川房枝らが結成した新婦人協会の運動が実り、1922年に治安警察法第5条が改正されて女性の政治演説会への参加・発起が認められた。",
+                    "1921年には、山川菊栄・伊藤野枝らによって社会主義婦人団体である「赤瀾会（せきらんかい）」が結成された。"
+                ],
+                explanation: "新婦人協会（1920結成）の運動で実現したのは「1922年の治安警察法第5条改正（女性の政談集会への参加・発起の自由）」です（女性の参政権実現は戦後の1945年です）！"
+            },
+            {
+                category: "7. 社会主義運動と知識人の啓蒙団体 (No.58)",
+                question: "大正期の社会主義運動および知識人・学生の啓蒙運動に関する組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "黎明会（1918年）：山県有朋らが組織し、大正デモクラシーや普選運動を弾圧するために結成した右翼団体",
+                dummyAnswers: [
+                    "日本共産党（1922年）：堺利彦・山川均らがコミンテルンの日本支部として非合法に結成した。",
+                    "黎明会（1918年）：吉野作造・福田徳三ら知識人が組織し、言論の自由や普通選挙の実現をめざして啓蒙活動を行った。",
+                    "東大新人会（1918年）：東京帝国大学の学生（赤松克麿・麻生久ら）が結成し、社会運動や普選運動に大きな影響を与えた。"
+                ],
+                explanation: "1918年（米騒動の年）には、吉野作造らの「黎明会」と東京帝国大学学生の「東大新人会」が結成され、大正デモクラシーの啓蒙運動を力強く推進しました！"
+            },
+            {
+                category: "8. 関東大震災後の都市建築と交通・モボモガ (No.58)",
+                question: "大正〜昭和初期（特に関東大震災後）の都市建築・交通・生活風俗に関する記述として、誤っているものはどれか？",
+                correctAnswer: "辰野金吾が帝国ホテル旧本館を設計し、アメリカ人建築家ライトが赤レンガ造りの東京駅を設計した。",
+                dummyAnswers: [
+                    "関東大震災後、耐震・耐火性に優れた鉄筋コンクリート造の建築が普及し、「丸ビル」（丸の内ビルディング）や同潤会アパートが建設された。",
+                    "アメリカ人建築家ライトが帝国ホテル（旧本館）を設計し、辰野金吾が東京駅（丸の内駅舎）を設計した。",
+                    "東京・大阪に地下鉄が開通し、市内均一1円の「円タク」や洋食（トンカツ・カレーライス）、洋服・洋髪のモダンボーイ（モボ）・モダンガール（モガ）が登場した。"
+                ],
+                explanation: "建築家の逆転に注意！「帝国ホテル旧本館＝ライト（米）」「東京駅（および日本銀行本店）＝辰野金吾」が正しい組み合わせです！"
+            },
+            {
+                category: "9. 関西私鉄沿線開発と宝塚少女歌劇団 (No.58)",
+                question: "箕面有馬電気軌道（のちの阪急電鉄）を経営し、沿線の住宅地開発（田園都市開発）や梅田のターミナルデパート、さらに「宝塚少女歌劇団」などを創設して都市大衆文化のモデルを築いた実業家は誰か？",
+                correctAnswer: "小林一三（こばやしいちぞう）",
+                dummyAnswers: [
+                    "岩崎弥太郎（いわさきやたろう）",
+                    "五代友厚（ごだいともあつ）",
+                    "鈴木三重吉（すずきみえきち）"
+                ],
+                explanation: "「小林一三」は箕面有馬電気軌道（阪急電鉄）で住宅開発・ターミナルデパート・宝塚少女歌劇団などを一体的に展開し、日本の私鉄ビジネスと都市大衆文化の先駆者となりました！"
+            },
+            {
+                category: "10. 大正期の教育拡充と自然科学の発展 (No.58)",
+                question: "大正期の高等教育の拡充および自然科学の研究機関・成果に関する記述として、誤っているものはどれか？",
+                correctAnswer: "1918年の大学令により、帝国大学以外の公立大学・私立大学・単科大学の設立はすべて厳しく禁止された。",
+                dummyAnswers: [
+                    "1918（大正7）年の大学令（原敬内閣）により、帝国大学に加えて公立大学・私立大学・単科大学の設立が認められた。",
+                    "民間の科学研究機関として、北里研究所（北里柴三郎創設）や理化学研究所が設立された。",
+                    "本多光太郎が強力な「KS磁石鋼」を発明し、野口英世が黄熱病などの細菌学研究で世界的に活躍した。"
+                ],
+                explanation: "1918年の「大学令」（原敬内閣）は、それまで帝国大学に限られていた「大学」の名称と設置を「公立大学・私立大学（慶應・早稲田など）・単科大学」にも認めた高等教育拡充の重要法令です！"
+            },
+            {
+                category: "11. 人文科学・社会科学の代表著作と研究者 (No.58)",
+                question: "大正〜昭和初期の人文科学・社会科学の学者と代表作・業績の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "津田左右吉：『貧乏物語』を著し、日本民俗学を確立した。",
+                dummyAnswers: [
+                    "西田幾多郎：『善の研究』を著し、独自の「西田哲学」を樹立した。",
+                    "津田左右吉：『神代史の研究』などで『古事記』『日本書紀』の厳密な文献批判（実証史学）を行った。",
+                    "柳田国男：日本民俗学を確立 ／ 河上肇：『貧乏物語』を著しマルクス主義経済学研究へ進んだ ／ 北一輝：国家主義の『日本改造法案大綱』を著した。"
+                ],
+                explanation: "それぞれの専門と著書を正確に区別しよう！「西田幾多郎＝『善の研究』（哲学）」「津田左右吉＝『神代史の研究』（史学）」「柳田国男＝民俗学」「河上肇＝『貧乏物語』（経済学）」「北一輝＝『日本改造法案大綱』（国家主義）」です！"
+            },
+            {
+                category: "12. 大正期の大衆文化（映画・新聞・雑誌・出版・ラジオ） (No.58)",
+                question: "大正〜昭和初期のマス＝メディアと大衆文化に関する記述として、誤っているものはどれか？",
+                correctAnswer: "1925年に日本放送協会（NHK）が設立されたが、ラジオ放送の開始は第二次世界大戦後の1945年まで持ち越された。",
+                dummyAnswers: [
+                    "映画は無声映画（活動写真）から音声付きのトーキーへと発達し、『大阪毎日新聞』『大阪朝日新聞』が100万部を超える大新聞へと成長した。",
+                    "総合雑誌『改造』や石橋湛山が活躍した『東洋経済新報』、大衆娯楽雑誌『キング』、鈴木三重吉主宰の児童雑誌『赤い鳥』が発刊された。",
+                    "1冊1円の「円本（えんぽん）」ブームや岩波文庫の創刊により読書層が広がり、1925年に東京・大阪・名古屋でラジオ放送が始まり、1926年に日本放送協会（NHK）が設立された。"
+                ],
+                explanation: "ラジオ放送は1925年（大正14年）に東京（JOAK）・大阪（JOBK）・名古屋（JOCK）で開始され、翌1926年に社団法人「日本放送協会（NHK）」に統合されました！"
+            },
+            {
+                category: "13. 大正期の絵画・彫刻（美術団体と代表作品） (No.58)",
+                question: "プリントNo.58の「覚えておきたい美術作品シリーズ」における作家・所属団体・代表作の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "岸田劉生：二科会を結成し、代表作『紫禁城』を描いた。",
+                dummyAnswers: [
+                    "横山大観：日本美術院を再興し、日本画の大作『生々流転』を描いた（同院の安田靫彦は『黄瀬川の陣』）。",
+                    "安井曽太郎・梅原龍三郎：洋画団体「二科会」で活躍し、それぞれ『金蓉』『紫禁城』を描いた。",
+                    "岸田劉生：洋画団体「春陽会」で活躍し『麗子像』を描いた ／ 高村光太郎：彫刻『手』や詩集『道程』を発表した。"
+                ],
+                explanation: "洋画の団体と作品を押さえよう！「二科会＝安井曽太郎『金蓉』・梅原龍三郎『紫禁城』」「春陽会＝岸田劉生『麗子像』」「日本美術院＝横山大観『生々流転』・安田靫彦『黄瀬川の陣』」「彫刻＝高村光太郎『手』」です！"
+            },
+            {
+                category: "14. 近代演劇（新劇）と洋楽の発展 (No.58)",
+                question: "大正期の演劇（新劇）および音楽の発展に関する記述として、正しいものはどれか？",
+                correctAnswer: "島村抱月と女優の松井須磨子が「芸術座」（1913）を結成して『復活』などを上演し、関東大震災後の1924年には小山内薫・土方与志らが「築地小劇場」を創立した。",
+                dummyAnswers: [
+                    "川上音二郎と松井須磨子が「築地小劇場」（1913）を結成し、歌舞伎のみを専門に上演した。",
+                    "小山内薫と坪内逍遥が1924年に「文芸協会」を結成し、日本初のラジオ放送劇のみを制作した。",
+                    "滝廉太郎が1925年に日本交響楽協会を設立し、日本で初めてオペラを作曲した。"
+                ],
+                explanation: "大正期の新劇は「島村抱月・松井須磨子の芸術座（1913・『カチューシャの唄』で全国巡演）」と「小山内薫・土方与志の築地小劇場（1924・日本新劇の拠点）」、音楽は「山田耕筰（日本交響楽協会1925）」が重要です！"
+            },
+            {
+                category: "15. 近代文学：耽美派（反自然主義） (No.58)",
+                question: "明治末〜大正期にかけて自然主義文学に対抗し、官能的な美や江戸情緒・悪魔主義などを追求した「耽美派（たんびは）」の作家と作品の組み合わせとして正しいものはどれか？",
+                correctAnswer: "谷崎潤一郎『痴人の愛（ちじんのあい）』 ／ 永井荷風『腕くらべ』",
+                dummyAnswers: [
+                    "武者小路実篤『お目出たき人』 ／ 志賀直哉『暗夜行路』",
+                    "芥川龍之介『羅生門』 ／ 菊池寛『父帰る』",
+                    "小林多喜二『蟹工船』 ／ 徳永直『太陽のない街』"
+                ],
+                explanation: "「耽美派」は反自然主義文学の一派で、谷崎潤一郎（『刺青』『痴人の愛』）と永井荷風（『あめりか物語』『腕くらべ』）が双璧です！"
+            },
+            {
+                category: "16. 近代文学：白樺派（人道主義） (No.58)",
+                question: "学習院出身の青年たちを中心に雑誌『白樺』（1910創刊）を拠点とし、人道主義や個性尊重・理想主義を掲げた「白樺派」の作家と作品の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "横光利一『日輪』・『機械』 ／ 川端康成『伊豆の踊子』",
+                dummyAnswers: [
+                    "武者小路実篤『お目出たき人』",
+                    "有島武郎『或る女（あるおんな）』",
+                    "志賀直哉『暗夜行路（あんやこうろ）』 ／ 長与善郎『青銅の基督』"
+                ],
+                explanation: "学習院系の「白樺派」は「武者小路実篤・有島武郎・志賀直哉・長与善郎」です！横光利一・川端康成は雑誌『文芸時代』による「新感覚派」です。"
+            },
+            {
+                category: "17. 近代文学：新思潮派（新現実主義） (No.58)",
+                question: "東京帝国大学系の作家たちが同人誌『新思潮』を拠点とし、理知的・技巧的な作風で人間のエゴイズムや現実を鋭く描いた「新思潮派（新現実主義）」の作家と作品の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "中里介山『大菩薩峠』 ／ 直木三十五『南国太平記』",
+                dummyAnswers: [
+                    "芥川龍之介『羅生門』・『鼻』・『河童』",
+                    "菊池寛『父帰る』・『恩讐の彼方に』",
+                    "久米正雄『破船』 ／ 山本有三『波』・『女の一生』"
+                ],
+                explanation: "東大系の「新思潮派（新現実主義）」は「芥川龍之介・菊池寛・久米正雄・山本有三」です！中里介山・直木三十五は「大衆文学」の代表作家です。"
+            },
+            {
+                category: "18. 近代文学：新感覚派と大衆文学 (No.58)",
+                question: "大正末〜昭和初期の「新感覚派」および「大衆文学」に関する記述として、正しいものはどれか？",
+                correctAnswer: "新感覚派は雑誌『文芸時代』を拠点に横光利一（『日輪』『機械』）や川端康成（『伊豆の踊子』）らが活躍し、大衆文学では中里介山『大菩薩峠』や直木三十五『南国太平記』が人気を博した。",
+                dummyAnswers: [
+                    "新感覚派は雑誌『種蒔く人』を拠点に小林多喜二や徳永直らが労働者の闘争を描いた流派である。",
+                    "川端康成は白樺派の中心人物として『暗夜行路』を執筆し、中里介山は耽美派として『痴人の愛』を書いた。",
+                    "大衆文学は大学教授や官僚だけを対象とした難解な哲学書であり、新聞連載や円本とは無縁であった。"
+                ],
+                explanation: "ヨーロッパの前衛芸術（モダニズム）の影響を受けた「新感覚派（雑誌『文芸時代』：横光利一・川端康成）」と、新聞小説・雑誌で広範な読者を獲得した「大衆文学（中里介山『大菩薩峠』・直木三十五『南国太平記』）」をセットで押さえましょう！"
+            },
+            {
+                category: "19. 近代文学：プロレタリア文学と児童文学 (No.58)",
+                question: "大正末〜昭和初期に社会主義運動と結びついて発展した「プロレタリア文学」の機関誌および作家・作品の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "機関誌『赤い鳥』：鈴木三重吉が主宰し、プロレタリア革命の武装闘争を指導した。",
+                dummyAnswers: [
+                    "主な機関誌として『種蒔く人』・『文芸戦線』・『戦旗』などが創刊された。",
+                    "葉山嘉樹が『海に生くる人々』、小林多喜二が『蟹工船』、徳永直が『太陽のない街』を著した。",
+                    "児童文学の分野では、鈴木三重吉が雑誌『赤い鳥』を創刊（1918）し、童話・童謡の芸術性を高めた。"
+                ],
+                explanation: "『赤い鳥』は1918年に鈴木三重吉が創刊した「児童文学（童話・童謡）」の雑誌です（芥川龍之介『蜘蛛の糸』や北原白秋・西条八十らの童謡を掲載）！プロレタリア文学の機関誌は『種蒔く人』『文芸戦線』『戦旗』です。"
+            },
+            {
+                category: "20. 小作争議・労働争議の推移（プリントNo.58グラフ） (No.58)",
+                question: "プリントNo.58の「小作争議・労働争議の推移（1917〜1931年）」グラフから読み取れる特徴として、正しいものはどれか？",
+                correctAnswer: "第一次世界大戦末期（1917〜1918年頃）から労働争議・小作争議ともに急増し、特に昭和恐慌期（1930〜1931年頃）には小作争議件数が3000件を超える水準に達した。",
+                dummyAnswers: [
+                    "1917年から1931年まで、日本国内で労働争議や小作争議は一度も発生しなかった。",
+                    "小作争議は1917年が最も多く、1922年の日本農民組合結成後は完全にゼロになった。",
+                    "労働組合数は1917年から1931年にかけて一貫して減少し続け、消滅した。"
+                ],
+                explanation: "グラフにある通り、大戦景気インフレ・米騒動（1918）や戦後恐慌（1920）、さらに昭和恐慌（1930〜31）の時期に労働争議・小作争議・労働組合数がいずれも大きく増加しました！"
+            },
+            {
+                category: "21. 大正デモクラシーの背景 (No.58)",
+                question: "大正時代に社会運動やデモクラシーの風潮が一気に高揚した国内外の背景（プリントNo.58）として、該当しないものはどれか？",
+                correctAnswer: "大日本帝国憲法が廃止され、日本国憲法が制定されたこと。",
+                dummyAnswers: [
+                    "1917年のロシア革命の成功（ソヴィエト政権樹立）による社会主義思想への関心拡大。",
+                    "第一次世界大戦後の民族自決の気運と、朝鮮の三・一独立運動や中国の五・四運動など植民地・民族独立運動の高揚。",
+                    "1918年の米騒動による民衆の政治的・社会的自覚の高まり。"
+                ],
+                explanation: "ロシア革命（1917）・米騒動（1918）・三一独立運動と五四運動（1919）という国内外の大きな地殻変動が、大正デモクラシーと各種社会運動の爆発的発展の背景となりました！"
+            },
+            {
+                category: "22. 文学流派の横断チェック (No.58)",
+                question: "次の4つの近代文学作品のうち、他の3つとは異なる文学流派（プロレタリア文学）に属する作品はどれか？",
+                correctAnswer: "小林多喜二『蟹工船（かにこうせん）』",
+                dummyAnswers: [
+                    "芥川龍之介『羅生門（らしょうもん）』",
+                    "菊池寛『父帰る（ちちかえる）』",
+                    "山本有三『波（なみ）』"
+                ],
+                explanation: "芥川龍之介・菊池寛・山本有三はいずれも東大系の「新思潮派（新現実主義）」であり、小林多喜二『蟹工船』は「プロレタリア文学」の代表作です！"
+            },
+            {
+                category: "23. 1922（大正11）年の重要出来事まとめ (No.58)",
+                question: "1922（大正11）年は日本の社会運動史において極めて重要な年である。この年に起こった出来事として、誤っているものはどれか？",
+                correctAnswer: "平塚らいてうが雑誌『青鞜』を創刊した。",
+                dummyAnswers: [
+                    "杉山元治郎・賀川豊彦らにより「日本農民組合」が結成された。",
+                    "京都で創立大会が開かれ、部落解放運動の全国組織「全国水平社」が結成された。",
+                    "堺利彦・山川均らにより「日本共産党」（非合法）が結成され、また治安警察法第5条が改正された。"
+                ],
+                explanation: "「1922年＝日本農民組合結成・全国水平社結成・日本共産党結成・治安警察法第5条改正」の4点セットは超頻出です！平塚らいてうの『青鞜』創刊は明治末の1911年です。"
+            },
+            {
+                category: "24. 大正時代の思想・学問の人物マッチング (No.58)",
+                question: "大正時代の思想・学問・言論をリードした人物とその主張・業績の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "美濃部達吉：『日本改造法案大綱』を著し、クーデターによる国家改造を唱えた。",
+                dummyAnswers: [
+                    "吉野作造：民本主義を唱え、1918年には黎明会を組織した。",
+                    "石橋湛山：『東洋経済新報』を舞台に、植民地放棄や軍縮を説く小日本主義・自由主義の論陣を張った。",
+                    "北一輝：『日本改造法案大綱』を著し、のちの青年将校らの国家主義運動（二・二六事件など）に強い影響を与えた。"
+                ],
+                explanation: "美濃部達吉は「天皇機関説（『憲法講話』）」の憲法学者であり、『日本改造法案大綱』の著者は国家主義思想家の「北一輝」です！"
+            },
+            {
+                category: "25. プリントNo.58 総合まとめ（年代順） (No.58)",
+                question: "プリントNo.58「大正時代の社会と文化」の主要な出来事を古い順（年代順）に正しく並べ替えたものはどれか？\nア：平塚らいてうらが青鞜社を結成し、雑誌『青鞜』を創刊する\nイ：吉野作造らによる黎明会・東大新人会が結成される\nウ：日本農民組合・全国水平社・日本共産党が結成される\nエ：東京・大阪・名古屋でラジオ放送が開始される",
+                correctAnswer: "ア（1911） → イ（1918） → ウ（1922） → エ（1925）",
+                dummyAnswers: [
+                    "イ（1918） → ア（1911） → ウ（1922） → エ（1925）",
+                    "ア（1911） → ウ（1922） → イ（1918） → エ（1925）",
+                    "ウ（1922） → ア（1911） → エ（1925） → イ（1918）"
+                ],
+                explanation: "全25問お疲れさまでした！1911年『青鞜』創刊 → 1912年友愛会 → 1918年米騒動・黎明会・東大新人会・大学令・『赤い鳥』 → 1920年新婦人協会・第1回メーデー → 1922年日本農民組合・全国水平社・日本共産党 → 1924年築地小劇場 → 1925年ラジオ放送開始の流れを完全にマスターしました！"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            sound.startBGM();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Generate shuffled option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-2xl border-2 border-gray-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 transition-all flex items-center justify-between group shadow-sm';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-800 group-hover:bg-indigo-800 group-hover:text-white font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
+                            ${idx + 1}
+                        </span>
+                        <span class="text-xs md:text-sm font-bold text-gray-800 leading-snug">${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-indigo-800 transition-colors ml-2 shrink-0"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-indigo-50', 'hover:border-indigo-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-red-100', 'border-red-400', 'text-red-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-red-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-red-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-red-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：大正時代の社会と文化 完全マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！民本主義と天皇機関説の史料から、1922年の各種社会運動、関東大震災後の都市大衆文化、美術作品・近代文学流派まで完全にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-indigo-100 text-indigo-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！大正デモクラシーの理論や社会運動の組織、大衆文化・文学流派の区別もしっかり整理できています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-sky-100 text-sky-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント58要点まとめ」ボタンから、1922年の社会運動や文学流派（白樺派・新思潮派・新感覚派・プロレタリア文学）を再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'まずは下の「プリント58要点まとめ」を開いて、大正デモクラシー・社会運動・都市大衆文化・近代文学の重要ポイントを順番にチェックしよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
